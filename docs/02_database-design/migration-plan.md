@@ -19,3 +19,4 @@
 |---|---|
 | F-10 お気に入り | events に is_favorite（BOOLEAN、デフォルト false）を追加する |
 | F-11 写真の複数枚登録 | event_images テーブルを作り、events.image_path の写真を移す |
+| F-12 イベントの種類 | events に type（VARCHAR(20)、デフォルト event）を追加する。値は event（イベント）と deadline（期限） |

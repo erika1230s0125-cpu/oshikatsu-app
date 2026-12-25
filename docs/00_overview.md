@@ -17,12 +17,15 @@
 | [workload.md](04_estimation/workload.md) | 工数見積もり |
 | [schedule.md](04_estimation/schedule.md) | スケジュール |
 | [infrastructure.md](05_infrastructure/infrastructure.md) | インフラ構成図 |
+| [tech-selection.md](06_tech-selection/tech-selection.md) | 技術選定（使う技術、デプロイ先と選んだ理由） |
+| [sprint-plan.md](sprint-plan.md) | スプリント計画（Week 22〜24） |
+| [estimate.md](estimate.md) | 見積書 |
 
 ## 使う技術
 
 | 分類 | 技術 |
 |---|---|
-| アプリ | Laravel、Blade、Breeze |
+| アプリ | Laravel 12、Blade、Breeze、Tailwind CSS、Alpine.js |
 | データベース | MySQL 8.4（AWS RDS） |
 | デプロイ先 | AWS EC2（Docker、GitHub Actions でデプロイ） |
 
@@ -32,6 +35,7 @@
 - イベントが残っている推しは削除できないようにし、記録が消えるのを防ぐ
 - 予定に感想と写真を書き足すとそのまま記録になり、詳細画面で予定と記録を一緒に見られる
 
-## Week 21 で決めること
+## Week 21 で決めたこと
 
-- 同じ EC2 で、ブログと並べて動かすか、置き換えるか
+- 同じ EC2 で、ブログと並べて動かす。アドレスは oshi.et-blog.com にする
+- MVP は F-01〜F-07。グッズの予約締切などの「期限」も、イベントとして登録する
