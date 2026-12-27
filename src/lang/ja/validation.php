@@ -1,0 +1,33 @@
+<?php
+
+return [
+
+    // ルールごとのメッセージ
+    'required' => ':attributeは必須です。',
+    'integer' => ':attributeは整数で入力してください。',
+    'email' => ':attributeは正しい形式で入力してください。',
+    'lowercase' => ':attributeは小文字で入力してください。',
+    'unique' => 'この:attributeはすでに登録されています。',
+    'confirmed' => ':attributeが確認用と一致しません。',
+    'current_password' => 'パスワードが正しくありません。',
+    'date' => ':attributeは正しい日時を入力してください。',
+    'exists' => '選択された:attributeは存在しません。',
+
+    'max' => [
+        'string' => ':attributeは:max文字以内で入力してください。',
+        'numeric' => ':attributeは:max以下で入力してください。',
+    ],
+
+    'min' => [
+        'string' => ':attributeは:min文字以上で入力してください。',
+        'numeric' => ':attributeは:min以上で入力してください。',
+    ],
+
+    // 項目名（name 属性）の日本語名
+    'attributes' => [
+        'name' => '名前',
+        'email' => 'メールアドレス',
+        'password' => 'パスワード',
+    ],
+
+];
