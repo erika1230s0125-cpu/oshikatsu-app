@@ -28,6 +28,11 @@ return [
         'name' => '名前',
         'email' => 'メールアドレス',
         'password' => 'パスワード',
+        'oshi_id' => '推し',
+        'title' => 'イベント名',
+        'starts_at' => '日時',
+        'location' => '場所',
+        'description' => '詳細',
     ],
 
 ];

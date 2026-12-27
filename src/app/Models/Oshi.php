@@ -12,4 +12,9 @@ class Oshi extends Model
     {
         return $this->belongsTo(User::class);   // 推しは1人のユーザーのもの
     }
+
+    public function events()
+    {
+        return $this->hasMany(Event::class);   // 推しはイベントをたくさん持つ
+    }
 }

@@ -51,4 +51,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Oshi::class);   // ユーザーは推しをたくさん持つ
     }
+
+    public function events()
+    {
+        return $this->hasMany(Event::class);   // ユーザーはイベントをたくさん持つ
+    }
 }

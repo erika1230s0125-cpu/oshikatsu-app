@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    protected $fillable = ['oshi_id', 'title', 'starts_at', 'location', 'description'];
+
+    protected function casts(): array
+    {
+        return [
+            'starts_at' => 'datetime',     // 画面で日時の形を変えられるようにする
+            'is_attended' => 'boolean',
+        ];
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);   // イベントは1人のユーザーのもの
+    }
+
+    public function oshi()
+    {
+        return $this->belongsTo(Oshi::class);   // イベントは1人の推しのもの
+    }
+}
