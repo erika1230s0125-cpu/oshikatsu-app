@@ -14,12 +14,31 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-    {
-        // User::factory(10)->create();
+{
+    $user = User::factory()->create([
+        'name' => 'テストユーザー',
+        'email' => 'seed@example.com',
+    ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+    $oshi = $user->oshis()->create(['name' => '推しA']);
+
+    // 終わったイベントを5件（1日前〜5日前）
+    foreach (range(1, 5) as $i) {
+        $user->events()->create([
+            'oshi_id' => $oshi->id,
+            'title' => "終わったイベント{$i}",
+            'starts_at' => now()->subDays($i),
         ]);
     }
+
+    // これからの予定を20件（1日後〜20日後）
+    // 上の形をまねして書く。subDays の反対は addDays
+    foreach (range(1, 20) as $i) {
+        $user->events()->create([
+            'oshi_id' => $oshi->id,
+            'title' => "これからイベント{$i}",
+            'starts_at' => now()->addDays($i),
+        ]);
+    }
+}
 }

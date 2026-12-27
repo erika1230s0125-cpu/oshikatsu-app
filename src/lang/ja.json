@@ -9,5 +9,9 @@
     "Log Out": "ログアウト",
     "Remember me": "ログイン状態を保持する",
     "Forgot your password?": "パスワードを忘れた場合はこちら",
-    "Profile": "プロフィール"
+    "Profile": "プロフィール",
+    "Showing": "表示中：",
+    "to": "〜",
+    "of": "件／全",
+    "results": "件"
 }
