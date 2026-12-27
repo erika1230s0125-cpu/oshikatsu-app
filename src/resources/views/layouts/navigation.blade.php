@@ -15,6 +15,9 @@
                     <x-nav-link :href="route('events.index')" :active="request()->routeIs('events.index')">
                         {{ __('イベント一覧') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('oshis.index')" :active="request()->routeIs('oshis.index')">
+                        {{ __('推し一覧') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -69,6 +72,9 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.index')">
                 {{ __('イベント一覧') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('oshis.index')" :active="request()->routeIs('oshis.index')">
+                {{ __('推し一覧') }}
             </x-responsive-nav-link>
         </div>
 

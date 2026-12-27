@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function oshis()
+    {
+        return $this->hasMany(Oshi::class);   // ユーザーは推しをたくさん持つ
+    }
 }
