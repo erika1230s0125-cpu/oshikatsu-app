@@ -20,7 +20,7 @@
         <li class="border-b py-2">
             {{ $event->starts_at->format('Y/m/d H:i') }}
             {{ $event->oshi->name }}
-            {{ $event->title }}
+            <a href="{{ route('events.show', $event) }}" class="text-blue-600">{{ $event->title }}</a>
         </li>
     @empty
         <li>イベントはまだ登録されていません。</li>

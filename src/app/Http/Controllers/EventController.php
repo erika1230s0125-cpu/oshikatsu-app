@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEventRequest;
+use App\Models\Event;
 
 class EventController extends Controller
 {
@@ -32,5 +33,12 @@ class EventController extends Controller
         auth()->user()->events()->create($request->validated());   // チェック済みの値だけ使う
 
         return redirect()->route('events.index')->with('success', '予定を登録しました。');
+    }
+
+    public function show(Event $event)
+    {
+        abort_unless($event->user_id === auth()->id(), 403);   // 自分のイベントだけ見られる
+
+        return view('events.show', compact('event'));
     }
 }
