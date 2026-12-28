@@ -11,6 +11,10 @@
                 <div class="p-6 text-gray-900">
                     <h3 class="text-2xl font-bold">{{ $event->title }}</h3>
 
+                    @if ($event->image_path)
+                        <img src="{{ Storage::url($event->image_path) }}" alt="{{ $event->title }}の写真" class="mt-4 max-w-full rounded">
+                    @endif
+
                     <dl class="mt-4 space-y-4">
                         <div>
                             <dt class="font-semibold">推し</dt>

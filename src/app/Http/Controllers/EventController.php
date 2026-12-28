@@ -30,7 +30,13 @@ class EventController extends Controller
 
     public function store(StoreEventRequest $request)
     {
-        auth()->user()->events()->create($request->validated());   // チェック済みの値だけ使う
+        $data = $request->safe()->except('image');   // image という列はないので外す
+
+        if ($request->hasFile('image')) {
+            $data['image_path'] = $request->file('image')->store('events', 'public');
+        }
+
+        auth()->user()->events()->create($data);
 
         return redirect()->route('events.index')->with('success', '予定を登録しました。');
     }

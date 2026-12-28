@@ -12,10 +12,14 @@ return [
     'current_password' => 'パスワードが正しくありません。',
     'date' => ':attributeは正しい日時を入力してください。',
     'exists' => '選択された:attributeは存在しません。',
+    'image' => ':attributeは画像ファイルを選んでください。',
+    'mimes' => ':attributeは:values形式のファイルを選んでください。',
+    'uploaded' => ':attributeのアップロードに失敗しました。',
 
     'max' => [
         'string' => ':attributeは:max文字以内で入力してください。',
         'numeric' => ':attributeは:max以下で入力してください。',
+        'file' => ':attributeは:max KB以下のファイルを選んでください。',
     ],
 
     'min' => [
@@ -33,6 +37,7 @@ return [
         'starts_at' => '日時',
         'location' => '場所',
         'description' => '詳細',
+        'image' => '写真',
     ],
 
 ];

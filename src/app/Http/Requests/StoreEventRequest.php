@@ -29,6 +29,7 @@ class StoreEventRequest extends FormRequest
             'starts_at' => ['required', 'date'],
             'location' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 }

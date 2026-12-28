@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <form method="POST" action="{{ route('events.store') }}">
+                    <form method="POST" action="{{ route('events.store') }}" enctype="multipart/form-data">
                         @csrf
 
                         {{-- 推し（必須） --}}
@@ -50,6 +50,13 @@
                             <x-input-label for="description" value="詳細" />
                             <textarea id="description" name="description" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">{{ old('description') }}</textarea>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                        </div>
+
+                        {{-- 画像 --}}
+                        <div class="mb-4">
+                            <x-input-label for="image" value="写真（JPEG・PNG・WebP、5MBまで）" />
+                            <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full">
+                            <x-input-error :messages="$errors->get('image')" class="mt-2" />
                         </div>
 
                         <x-primary-button>登録する</x-primary-button>
