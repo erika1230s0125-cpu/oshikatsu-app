@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -43,8 +45,48 @@ class EventController extends Controller
 
     public function show(Event $event)
     {
-        abort_unless($event->user_id === auth()->id(), 403);   // 自分のイベントだけ見られる
+        $this->authorize('view', $event);
 
         return view('events.show', compact('event'));
+    }
+
+    public function edit(Event $event)
+    {
+        $this->authorize('update', $event);
+
+        $oshis = auth()->user()->oshis;   // プルダウン用
+
+        return view('events.edit', compact('event', 'oshis'));
+    }
+
+    public function update(UpdateEventRequest $request, Event $event)
+    {
+        $this->authorize('update', $event);
+
+        $data = $request->safe()->except('image');
+
+        if ($request->hasFile('image')) {
+            if ($event->image_path) {
+                Storage::disk('public')->delete($event->image_path);   // 古い写真を消す
+            }
+            $data['image_path'] = $request->file('image')->store('events', 'public');
+        }
+
+        $event->update($data);
+
+        return redirect()->route('events.show', $event)->with('success', '予定を更新しました。');
+    }
+
+    public function destroy(Event $event)
+    {
+        $this->authorize('delete', $event);
+
+        if ($event->image_path) {
+            Storage::disk('public')->delete($event->image_path);    // 写真のファイルを消す（update と同じ書き方）
+        }
+
+        $event->delete();
+
+        return redirect()->route('events.index')->with('success', '予定を削除しました。');
     }
 }

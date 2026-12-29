@@ -38,6 +38,7 @@ return [
         'location' => '場所',
         'description' => '詳細',
         'image' => '写真',
+        'comment' => '感想',
     ],
 
 ];
