@@ -12,12 +12,27 @@
                    @if (session('success'))
     <p class="mb-4 text-green-600">{{ session('success') }}</p>
 @endif
+                   @if (session('error'))
+    <p class="mb-4 text-red-600">{{ session('error') }}</p>
+@endif
 
 <a href="{{ route('oshis.create') }}" class="text-blue-600">推しを登録する</a>
 
 <ul class="mt-4">
     @forelse ($oshis as $oshi)
-        <li class="border-b py-2">{{ $oshi->name }}</li>
+    <li class="flex items-center justify-between border-b py-2">
+    <span>{{ $oshi->name }}</span>
+
+    <div class="flex items-center gap-4">
+        <a href="{{ route('oshis.edit', $oshi) }}" class="text-blue-600">編集</a>
+
+        <form method="POST" action="{{ route('oshis.destroy', $oshi) }}" onsubmit="return confirm('この推しを削除しますか？')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="text-red-600">削除</button>
+        </form>
+    </div>
+        </li>
     @empty
         <li>推しはまだ登録されていません。</li>
     @endforelse
