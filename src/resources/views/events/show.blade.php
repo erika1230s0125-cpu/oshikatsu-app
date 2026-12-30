@@ -5,8 +5,8 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="py-6 sm:py-12">
+    <div class="max-w-3xl px-4 mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                    @if (session('success'))
@@ -17,7 +17,7 @@
 @endif
     <h3 class="text-2xl font-bold">{{ $event->title }}</h3>
                     @if ($event->image_path)
-                        <img src="{{ Storage::url($event->image_path) }}" alt="{{ $event->title }}の写真" class="mt-4 max-w-full rounded">
+                        <img src="{{ Storage::url($event->image_path) }}" alt="{{ $event->title }}の写真" class="mt-4 max-h-96 max-w-full rounded">
                     @endif
 
                     <dl class="mt-4 space-y-4">
@@ -83,7 +83,7 @@
 
                     @can('update', $event)
                         <div class="mt-6 flex items-center gap-4">
-                            <a href="{{ route('events.edit', $event) }}" class="text-blue-600">編集</a>
+                            <x-link-button :href="route('events.edit', $event)">編集</x-link-button>
 
                 <form method="POST" action="{{ route('events.destroy', $event) }}" onsubmit="return confirm('この予定を削除しますか？')">
                         @csrf
