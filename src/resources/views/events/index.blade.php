@@ -15,6 +15,16 @@
 
 <a href="{{ route('events.create') }}" class="text-blue-600">イベントを登録する</a>
 
+<form method="GET" action="{{ route('events.index') }}" class="mt-4">
+    <label for="oshi_id">推しで絞り込む</label>
+    <select id="oshi_id" name="oshi_id" onchange="this.form.submit()" class="rounded-md border-gray-300">
+        <option value="">すべて</option>
+        @foreach ($oshis as $oshi)
+            <option value="{{ $oshi->id }}" @selected(request('oshi_id') == $oshi->id)>{{ $oshi->name }}</option>
+        @endforeach
+    </select>
+</form>
+
 <ul class="mt-4">
     @forelse ($events as $event)
         <li class="border-b py-2">
@@ -23,7 +33,7 @@
             <a href="{{ route('events.show', $event) }}" class="text-blue-600">{{ $event->title }}</a>
         </li>
     @empty
-        <li>イベントはまだ登録されていません。</li>
+    <li>{{ request()->filled('oshi_id') ? 'この推しのイベントはありません。' : 'イベントはまだ登録されていません。' }}</li>
     @endforelse
 </ul>
 

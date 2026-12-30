@@ -5,22 +5,31 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $now = now();
 
-        $events = auth()->user()->events()
-            ->with('oshi')   // 推しも一緒に読み込む（N+1対策）
+        $oshis = auth()->user()->oshis;   // プルダウン用
+
+        $query = auth()->user()->events()->with('oshi');
+
+        if ($request->filled('oshi_id')) {   // 推しが選ばれているときだけ
+            $query->where('oshi_id', $request->integer('oshi_id'));
+        }
+
+        $events = $query
             ->orderByRaw('starts_at < ?', [$now])                                    // これからの予定を上に
             ->orderByRaw('CASE WHEN starts_at >= ? THEN starts_at END ASC', [$now])  // その中は近い順
             ->orderByDesc('starts_at')                                               // 終わったものは新しい順
-            ->paginate(20);
+            ->paginate(20)
+            ->withQueryString();   // 2ページ目でも絞り込みを残す
 
-        return view('events.index', compact('events'));
+        return view('events.index', compact('events', 'oshis'));
     }
 
     public function create()
