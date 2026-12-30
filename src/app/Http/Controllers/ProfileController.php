@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -48,9 +49,15 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // 消す写真の場所を、先に集めておく
+        $imagePaths = $user->events()->whereNotNull('image_path')->pluck('image_path')->all();
+
         Auth::logout();
 
-        $user->delete();
+        $user->events()->delete();   // イベントが残っていると推しを消せないため、先に消す
+        $user->delete();             // 推しは、ユーザーと一緒に消える
+
+        Storage::disk('public')->delete($imagePaths);   // 写真のファイルをまとめて消す
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
