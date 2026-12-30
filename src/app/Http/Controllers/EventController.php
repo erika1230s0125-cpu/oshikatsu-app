@@ -98,4 +98,14 @@ class EventController extends Controller
 
         return redirect()->route('events.index')->with('success', '予定を削除しました。');
     }
+
+    public function toggle(Event $event)
+    {
+        $this->authorize('update', $event);
+
+        $event->is_attended = ! $event->is_attended;   // true と false を入れかえる
+        $event->save();   // DBに保存する
+
+        return response()->json(['is_attended' => $event->is_attended]);
+    }
 }

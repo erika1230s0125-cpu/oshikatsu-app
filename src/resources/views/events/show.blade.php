@@ -38,7 +38,36 @@
 
                         <div>
                             <dt class="font-semibold">参加状態</dt>
-                            <dd>{{ $event->is_attended ? '参加済み' : '参加予定' }}</dd>
+                            <dd x-data="{
+    attended: @js($event->is_attended),
+    sending: false,
+    message: '',
+    async toggle() {
+        this.sending = true;
+        this.message = '';
+        try {
+            const res = await fetch('{{ route('events.toggle', $event) }}', {
+                method: 'PATCH',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                    'Accept': 'application/json',
+                },
+            });
+            if (! res.ok) throw new Error();
+            const data = await res.json();
+            this.attended = data.is_attended;
+        } catch (e) {
+            this.message = '切り替えに失敗しました。もう一度お試しください。';
+        }
+        this.sending = false;
+    }
+}">
+    <button type="button" @click="toggle()" :disabled="sending"
+        :class="attended ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'"
+        class="rounded-full px-4 py-2 text-sm font-semibold"
+        x-text="attended ? '参加済み' : '参加予定'"></button>
+    <p class="mt-1 text-sm text-red-600" x-text="message"></p>
+</dd>
                         </div>
 
                         <div>
