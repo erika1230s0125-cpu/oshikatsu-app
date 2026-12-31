@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Event extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['oshi_id', 'title', 'starts_at', 'location', 'description', 'image_path', 'comment'];
 
     protected function casts(): array
