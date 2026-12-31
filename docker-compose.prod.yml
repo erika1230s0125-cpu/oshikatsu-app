@@ -1,0 +1,37 @@
+services:
+  app:
+    image: erikacodes/oshikatsu:${IMAGE_TAG:-latest}
+    restart: always
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+    env_file:
+      - .env.production   # DB_HOST には Week 11 の RDS のエンドポイントを設定する
+    volumes:
+      - storage:/var/www/html/storage
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  nginx:
+    image: erikacodes/oshikatsu-web:${IMAGE_TAG:-latest}   # public/ を焼き込んだNginxイメージ（下の説明を参照）
+    restart: always
+    ports:
+      - "127.0.0.1:8001:80"   # ホストのNginx（Week 13、80/443）から転送する。外部には直接公開しない
+    volumes:
+      - ./docker/nginx/prod.conf:/etc/nginx/conf.d/default.conf:ro   # Week 6 の docker/nginx/ に作る（下の説明を参照）
+      - storage:/var/www/html/storage:ro
+    depends_on:
+      - app
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # DBは Week 11 で作成した RDS を使うため、db サービスは置かない
+
+volumes:
+  storage:
