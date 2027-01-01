@@ -11,6 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');   // EC2のNginxから来た通信を信頼する
         $middleware->redirectUsersTo(fn () => route('events.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
